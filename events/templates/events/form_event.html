@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}
+Fromulário de eventos
+{% endblock %}
+
+{% block main %}
+
+<h1>Formulário de eventos</h1>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    {{ form.non_field_errors }}
+
+    {{ form }}
+
+    {{ formset.management }}
+
+    <h2>Tickets</h2>
+
+    {{ formset.non_form_errors }}
+
+    {{ formset }}
+
+    <button type="submit">Enviar</button>
+</form>
+
+<a href="{% url 'events:index' %}">Cancelar</a>
+
+{% endblock %}

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        {% block title %}
+        {% endblock %}
+    </title>
+</head>
+<body>
+    <header>
+
+        <ul>
+            <li><a href="{% url 'events:index' %}">Eventos</a></li>
+            {% if user.is_authenticated %}
+                <li>
+                    <p>{{user.username}}</p>
+                    <form action="{% url 'users:logout' %}" method="post">
+                        {% csrf_token %}
+                        <button type="submit">Logout</button>
+                    </form>
+                </li>
+            {% else %}
+                <li><a href="{% url 'users:login' %}"><button>Login</button></a></li>
+                <li><a href="{% url 'users:signup' %}"><button>Cadastrar-se</button></a></li>
+            {% endif %}
+        </ul>
+
+    </header>
+    {% block main %}
+    {% endblock %}
+</body>
+</html>

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}
+Cadastro
+{% endblock %}
+
+{% block main %}
+
+<h1>Cadastro</h1>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form }}
+    <button type="submit">Criar</button>
+</form>
+
+{% endblock %}

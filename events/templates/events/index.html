@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}
+Eventos
+{% endblock %}
+
+{% block main %}
+
+<a href="{% url 'events:create' %}"><button>Novo evento</button></a>
+
+<h1>Eventos</h1>
+
+<ul>
+    {% for event in events %}
+        <li><a href="{% url 'events:detail' event.id %}">{{ event.title }}</a> - {{ event.date }}</li>
+    {% empty %}
+        Nenhum evento cadastrado
+    {% endfor %}
+</ul>
+
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}
+Excluir evento
+{% endblock %}
+
+{% block main %}
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Excluir</button>
+</form>
+<a href="{% url 'events:index' %}">Cancelar</a>
+
+{% endblock %}
